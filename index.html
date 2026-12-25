@@ -1,0 +1,1334 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文化只是入口｜文昌國小跨文化共備站</title>
+
+<!-- Word 匯出功能使用 docx 套件，需連接網路 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.js"></script>
+
+<style>
+:root {
+  --navy: #263b50;
+  --blue: #668ba8;
+  --light-blue: #eaf2f7;
+  --cream: #faf8f2;
+  --yellow: #f2d78a;
+  --coral: #d98772;
+  --green: #829d89;
+  --text: #35424c;
+  --muted: #71808a;
+  --white: #fff;
+  --line: #e4e8e9;
+  --shadow: 0 5px 20px rgba(38,59,80,.07);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #f5f6f4;
+  color: var(--text);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.8;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button { cursor: pointer; }
+
+.hero {
+  background: var(--navy);
+  color: white;
+  padding: 62px 22px 52px;
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 980px;
+  margin: auto;
+}
+
+.eyebrow {
+  color: var(--yellow);
+  letter-spacing: 3px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(27px, 5vw, 43px);
+  line-height: 1.4;
+  margin: 18px 0;
+  letter-spacing: 1px;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--yellow);
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  color: #dce6ec;
+  margin: 0 auto 25px;
+}
+
+.hero-declaration {
+  max-width: 760px;
+  margin: 30px auto 0;
+  padding: 22px;
+  border-top: 1px solid rgba(255,255,255,.25);
+  border-bottom: 1px solid rgba(255,255,255,.25);
+  font-size: 18px;
+}
+
+.hero-declaration strong { color: var(--yellow); }
+
+.questions {
+  max-width: 1000px;
+  margin: 30px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  text-align: left;
+}
+
+.question-card {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 12px;
+  padding: 17px;
+  font-size: 15px;
+}
+
+.question-card b {
+  color: var(--yellow);
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid var(--line);
+  padding: 11px 12px;
+  backdrop-filter: blur(10px);
+}
+
+.nav-inner {
+  max-width: 1050px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: var(--navy);
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav a:hover {
+  background: var(--light-blue);
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 35px 22px 70px;
+}
+
+.intro-note {
+  background: #fff;
+  border-left: 5px solid var(--yellow);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 0 0 42px;
+  box-shadow: var(--shadow);
+}
+
+.step {
+  margin: 58px 0;
+  scroll-margin-top: 90px;
+}
+
+.step-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.step-number {
+  background: var(--navy);
+  color: white;
+  min-width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.step-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 25px;
+  line-height: 1.4;
+}
+
+.step-heading p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.section-title {
+  color: var(--navy);
+  font-size: 19px;
+  margin: 32px 0 15px;
+}
+
+.section-desc {
+  color: var(--muted);
+  margin-top: -7px;
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 17px;
+}
+
+.card p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.card-tag {
+  display: inline-block;
+  color: #526f84;
+  background: var(--light-blue);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.example-card {
+  border-top: 4px solid var(--blue);
+}
+
+.example-card:nth-child(3n+2) { border-top-color: var(--coral); }
+.example-card:nth-child(3n+3) { border-top-color: var(--green); }
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.activity-card {
+  background: #fff5f1;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.course-card {
+  background: #edf5ef;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.activity-card h3, .course-card h3 {
+  margin: 0 0 10px;
+  color: var(--navy);
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.flow span {
+  background: white;
+  border: 1px solid #dbe4e3;
+  border-radius: 7px;
+  padding: 7px 11px;
+  font-size: 13px;
+}
+
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.language-card {
+  background: white;
+  border-radius: 10px;
+  padding: 17px;
+  border: 1px solid var(--line);
+}
+
+.language-card b {
+  display: block;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.language-card small {
+  color: var(--muted);
+}
+
+.axis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.axis-card {
+  padding: 22px;
+  background: var(--light-blue);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.axis-card:nth-child(2) { background: #fdf2e8; }
+.axis-card:nth-child(3) { background: #edf4ed; }
+
+.axis-card h3 {
+  margin: 0 0 7px;
+  color: var(--navy);
+}
+
+.check-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+
+.check-card h3 {
+  margin: 0 0 7px;
+  color: var(--coral);
+  font-size: 17px;
+}
+
+.check-card p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.quote {
+  border-left: 4px solid var(--yellow);
+  padding: 12px 17px;
+  background: #fffaf0;
+  margin: 12px 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.formula {
+  background: var(--navy);
+  color: white;
+  padding: 24px;
+  border-radius: 12px;
+  font-size: 18px;
+  text-align: center;
+  line-height: 2;
+}
+
+.formula strong { color: var(--yellow); }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+th, td {
+  border: 1px solid var(--line);
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--navy);
+  color: white;
+  font-weight: 600;
+}
+
+td:first-child {
+  font-weight: 700;
+  color: var(--navy);
+  min-width: 105px;
+}
+
+.prompt-box {
+  background: #f0f3f5;
+  border: 1px solid #dfe5e8;
+  padding: 20px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.action-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  background: var(--navy);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.btn:hover { opacity: .88; }
+
+.btn-secondary {
+  background: #e9eef1;
+  color: var(--navy);
+}
+
+.btn-green { background: #64866e; }
+
+.btn-coral { background: #c87965; }
+
+.tip-box {
+  background: #fff8e9;
+  border: 1px solid #f1e3bd;
+  padding: 19px 22px;
+  border-radius: 10px;
+  margin: 18px 0;
+}
+
+.tip-box strong { color: #9a7130; }
+
+.vertical-box {
+  background: white;
+  border-radius: 13px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.vertical-intro {
+  background: #edf3f6;
+  padding: 19px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.vertical-intro strong { color: var(--navy); }
+
+.grade-label {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 4px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.g3 { background: #e8f1e8; color: #52745a; }
+.g5 { background: #fceee8; color: #a65f4b; }
+
+.depth-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 17px;
+  background: #fff;
+}
+
+.depth-card h3 {
+  color: var(--navy);
+  margin: 0 0 7px;
+  font-size: 16px;
+}
+
+.depth-card p {
+  font-size: 14px;
+  margin: 0;
+}
+
+.depth-arrow {
+  text-align: center;
+  color: var(--coral);
+  font-size: 24px;
+  font-weight: bold;
+  padding: 8px;
+}
+
+.task-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.task-step {
+  background: #f5f7f6;
+  padding: 15px;
+  border-radius: 9px;
+}
+
+.task-step b {
+  display: block;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+
+.task-step small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.reflection-list {
+  padding-left: 22px;
+  margin-bottom: 0;
+}
+
+.reflection-list li { margin: 7px 0; }
+
+.draft-section {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  scroll-margin-top: 90px;
+}
+
+.draft-section h2 {
+  color: var(--navy);
+  margin-top: 0;
+}
+
+.field {
+  margin: 17px 0;
+}
+
+.field label {
+  display: block;
+  color: var(--navy);
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.field input, .field textarea, .field select {
+  width: 100%;
+  border: 1px solid #d8e0e3;
+  border-radius: 8px;
+  padding: 11px 13px;
+  background: #fcfdfd;
+  color: var(--text);
+  outline: none;
+}
+
+.field input:focus, .field textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(102,139,168,.12);
+}
+
+.field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.field textarea.large { min-height: 125px; }
+
+.draft-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+
+.draft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+footer {
+  background: var(--navy);
+  color: #dce6ec;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+  letter-spacing: .5px;
+}
+
+@media (max-width: 720px) {
+  .questions, .grid, .two-column, .axis-grid,
+  .draft-grid, .task-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .language-grid { grid-template-columns: 1fr 1fr; }
+
+  .hero { padding: 45px 18px; }
+
+  .container { padding: 25px 15px 50px; }
+
+  .step-heading h2 { font-size: 21px; }
+
+  .nav a { font-size: 12px; padding: 6px 9px; }
+
+  table { font-size: 12px; }
+  th, td { padding: 8px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="eyebrow">WENCHANG ELEMENTARY SCHOOL · INTERNATIONAL EDUCATION</div>
+    <h1>
+      文化只是入口，而不是學習的終點
+      <span>從臺灣走向世界的跨文化共備站</span>
+    </h1>
+    <p class="hero-subtitle">給正在思考課程的老師：從日常生活出發，陪孩子理解世界。</p>
+
+    <div class="hero-declaration">
+      真正的跨文化教育，不只是認識不同國家的文化特色，
+      而是陪伴孩子走過：<br>
+      <strong>認識差異 → 理解差異 → 尊重差異 → 反思自己</strong>
+    </div>
+
+    <div class="questions">
+      <div class="question-card">
+        <b>THINK 01</b>
+        我們習以為常的事，對別人而言也是理所當然嗎？
+      </div>
+      <div class="question-card">
+        <b>THINK 02</b>
+        與我們不同，就代表不正常嗎？
+      </div>
+      <div class="question-card">
+        <b>THINK 03</b>
+        我們能不能暫時放下自己的文化濾鏡，從別人的角度重新看世界？
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#step1">1. 文化覺察</a>
+    <a href="#step2">2. 提煉概念</a>
+    <a href="#step3">3. 寫出目標</a>
+    <a href="#vertical">垂直銜接</a>
+    <a href="#step4">4. 試跑修正</a>
+    <a href="#draft">共備草稿</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <div class="intro-note">
+    <strong>這不是一份標準答案，也不是要老師額外增加一套課程。</strong><br>
+    請先從原本要教的教材與學生熟悉的生活出發。這份共備導航希望陪大家把熟悉的內容想得更深，找到可以一起探究的概念，最後透過課堂實踐，看見學生真正的學習。
+  </div>
+
+  <!-- STEP 1 -->
+  <section class="step" id="step1">
+    <div class="step-heading">
+      <div class="step-number">01</div>
+      <div>
+        <h2>文化覺察｜從臺灣走向世界的日常入口</h2>
+        <p>文化不一定要從國外開始，也可以從我們每天熟悉的生活出發。</p>
+      </div>
+    </div>
+
+    <h3 class="section-title">沒靈感時，從這 7 個生活情境開始</h3>
+    <p class="section-desc">這些例子不是要直接變成教學活動，而是幫助我們發現：日常生活中有哪些值得探究的文化現象？</p>
+
+    <div class="grid">
+      <article class="card example-card">
+        <span class="card-tag">飲食與生活</span>
+        <h3>01｜校外教學與野餐</h3>
+        <p><strong>看見飲食習慣與禁忌。</strong>為什麼有人不吃牛、不吃豬或只吃素？在團體餐敘中，如何尊重別人的飲食選擇？</p>
+      </article>
+
+      <article class="card example-card">
+        <span class="card-tag">人際互動</span>
+        <h3>02｜打招呼與稱謂</h3>
+        <p><strong>看見人際距離與禮貌。</strong>臺灣習慣叫「阿姨、叔叔」，或用「吃飽沒？」打招呼；不同文化對距離感、眼神接觸與稱呼長輩的方式有何不同？</p>
+      </article>
+
+      <article class="card example-card">
+        <span class="card-tag">責任與分工</span>
+        <h3>03｜校園打掃與值日生</h3>
+        <p><strong>看見責任與分工文化。</strong>臺灣學生習慣自己掃教室，但有些國家的學校由清潔人員負責。背後對「學習」與「分工」的想像有什麼不一樣？</p>
+      </article>
+
+      <article class="card example-card">
+        <span class="card-tag">規則與價值</span>
+        <h3>04｜體育課的世界童玩與遊戲</h3>
+        <p><strong>看見規則背後的價值。</strong>同樣是丟球或跳格子，不同地方的遊戲規則是強調競爭、贏得勝利，還是強調合作、不讓任何人出局？</p>
+      </article>
+
+      <article class="card example-card">
+        <span class="card-tag">環境與永續</span>
+        <h3>05｜便利商店與夜市</h3>
+        <p><strong>看見包裝、便利與永續的兩難。</strong>我們習以為常的塑膠袋與手搖飲杯，放眼全球減塑趨勢，便利與環保之間該怎麼取得平衡？</p>
+      </article>
+
+      <article class="card example-card">
+        <span class="card-tag">節慶與共同心意</span>
+        <h3>06｜過年與各國節慶</h3>
+        <p><strong>看見人們祈福的不同方式。</strong>拿掉只看熱鬧的活動，探索為什麼不同地方都在特定季節祈求平安、豐收或團圓？形式不同，但心意相同。</p>
+      </article>
+
+      <article class="card example-card">
+        <span class="card-tag">文化共存</span>
+        <h3>07｜社區裡的異國招牌與新住民鄰居</h3>
+        <p><strong>看見文化共存。</strong>不用飛出國，走在校園周邊就能看見多元族群的生活足跡。我們平常是用好奇還是貼標籤的眼光看待？</p>
+      </article>
+    </div>
+
+    <h3 class="section-title">先分辨：這是一場活動，還是一段課程？</h3>
+    <div class="two-column">
+      <div class="activity-card">
+        <h3>活動｜一次性的體驗</h3>
+        <p>例如：穿上正式服裝、吃西餐、體驗不同國家的遊戲。</p>
+        <p style="margin-top:10px;">學生可能參與了，但不一定理解活動背後的意義。</p>
+      </div>
+      <div class="course-card">
+        <h3>課程｜有學習脈絡的歷程</h3>
+        <p>從明確的學習目標開始，透過前置學習、教學歷程與評量，最後回頭反思學生學到了什麼。</p>
+        <div class="flow">
+          <span>目標</span><span>前置學習</span><span>教學歷程</span><span>評量</span><span>反思</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section-title">不同教師的想法，可以先放在同一張桌上</h3>
+    <p class="section-desc">跨領域共備初期，不必急著統整。先釐清每個人現在談的是哪一個層次。</p>
+    <div class="language-grid">
+      <div class="language-card">
+        <b>① 大方向</b>
+        <small>SDGs、世界公民、國際理解</small>
+      </div>
+      <div class="language-card">
+        <b>② 課程內容</b>
+        <small>西餐禮儀、溝通差異、文化習慣</small>
+      </div>
+      <div class="language-card">
+        <b>③ 教學活動</b>
+        <small>調查、比較、體驗、發表</small>
+      </div>
+      <div class="language-card">
+        <b>④ 待釐清</b>
+        <small>AI、全球議題、尚未形成共識的想法</small>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>共備提醒：</strong>
+      不同教師從不同角度出發是正常的。先讓想法被看見，再逐步確認彼此是否在談同一個問題，不需要一開始就要求所有人使用相同語言。
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" id="step2">
+    <div class="step-heading">
+      <div class="step-number">02</div>
+      <div>
+        <h2>提煉概念｜跨過溝通困境，不強化刻板印象</h2>
+        <p>從具體的國家、事件或活動，往上思考真正想讓學生理解什麼。</p>
+      </div>
+    </div>
+
+    <h3 class="section-title">國際教育的三大主軸</h3>
+    <p class="section-desc">請從三個主軸中，挑選適合目前課程的關鍵概念細項，不必每次都全部涵蓋。</p>
+
+    <div class="axis-grid">
+      <div class="axis-card">
+        <h3>文化學習</h3>
+        <p>認識與理解不同文化，思考文化如何形塑生活、價值與行為。</p>
+      </div>
+      <div class="axis-card">
+        <h3>全球議題</h3>
+        <p>看見世界共同面對的問題，理解不同群體受到的影響。</p>
+      </div>
+      <div class="axis-card">
+        <h3>國際關聯</h3>
+        <p>理解地方與世界的連結，思考個人選擇與全球生活的關係。</p>
+      </div>
+    </div>
+
+    <h3 class="section-title">跨文化課程設計的 3 個避坑檢核</h3>
+
+    <div class="check-card">
+      <h3>01｜拿掉表層載體：我們真正想教的是什麼？</h3>
+      <p>特定國家（例如泰國）、工具（例如 Scratch）或單一活動，可能只是課程的入口。試著拿掉這些名稱，看看能不能說出更上位的概念。例如：特定國家只是入口，「理解文化背後的意義」才可能是核心。</p>
+    </div>
+
+    <div class="check-card">
+      <h3>02｜不強化刻板印象：比較不是為了替文化貼標籤</h3>
+      <p>文化比較可以是探究素材，但不能把觀察到的現象直接當成所有人的共同特徵。學生需要有機會查證、理解脈絡，並修正原本的看法。</p>
+      <div class="flow">
+        <span>初期：比較異同</span>
+        <span>→</span>
+        <span>中期：探究實作</span>
+        <span>→</span>
+        <span>後期：觀點與行動</span>
+      </div>
+    </div>
+
+    <div class="check-card">
+      <h3>03｜避免活動拼貼：跨科是否真的有共同理解？</h3>
+      <p>以 T-shirt 為例，如果抽掉其中一科，其他課程完全不受影響，可能只是活動並列。若各科都能從不同角度探究「負責任的消費與生產」，就有機會形成共同的學習核心。</p>
+    </div>
+
+    <div class="tip-box">
+      <strong>試著問自己：</strong><br>
+      如果不告訴學生這是哪個國家的文化，他們還能從中學到什麼？<br>
+      如果只剩下介紹特色、製作作品或玩遊戲，學生是否有機會理解背後的原因、觀點與影響？
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" id="step3">
+    <div class="step-heading">
+      <div class="step-number">03</div>
+      <div>
+        <h2>生出目標｜從想教的內容，走向學生的學習</h2>
+        <p>不急著列出很多活動，先想清楚學生最後要能理解、判斷或做到什麼。</p>
+      </div>
+    </div>
+
+    <h3 class="section-title">學習目標萬用填空公式</h3>
+    <div class="formula">
+      【學生】能運用 <strong>領域學科知識／技能</strong><br>
+      在 <strong>國際教育／文化情境</strong> 中<br>
+      展現 <strong>素養表現／行動動詞</strong>
+    </div>
+
+    <h3 class="section-title">國際教育四大意涵：動詞參考</h3>
+    <p class="section-desc">以下是協助教師撰寫目標的語言參考，並非國 E1–E12 指標逐條對照。</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>國際教育意涵</th>
+          <th>認知：學生能理解……</th>
+          <th>行動：學生能……</th>
+          <th>情意：學生願意……</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>彰顯國家價值</td>
+          <td>認識、描述、說明臺灣文化與特色</td>
+          <td>介紹、分享、表達</td>
+          <td>認同、珍惜、欣賞</td>
+        </tr>
+        <tr>
+          <td>尊重多元文化與國際理解</td>
+          <td>比較、分析、理解差異與脈絡</td>
+          <td>傾聽、交流、合作、回應</td>
+          <td>尊重、接納、同理、開放</td>
+        </tr>
+        <tr>
+          <td>強化國際移動力</td>
+          <td>理解不同情境中的溝通方式</td>
+          <td>溝通、提問、協商、表達</td>
+          <td>主動、勇於嘗試、願意交流</td>
+        </tr>
+        <tr>
+          <td>善盡全球公民責任</td>
+          <td>探究、判斷、評估全球議題</td>
+          <td>提出方案、實踐、倡議、改善</td>
+          <td>關懷、負責、願意參與</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="section-title">一鍵複製 AI 協作 Prompt</h3>
+    <p class="section-desc">先由教師共同確認教材開展點與概念，再請 AI 協助整理可能的學習目標與活動。AI 的建議仍需回到學生需求與課程脈絡檢視。</p>
+
+    <div class="prompt-box" id="aiPrompt">你是國小國際教育與跨領域課程專家。我們正在進行【年級】共備，科目包含：體育、英語、社會、藝術、資訊。
+
+各科原本要教的教材開展點如下：
+【填入各科教師原本的教材開展點】
+
+請結合國際教育三大主軸（文化學習、全球議題、國際關聯），3 個關鍵概念細項如下：
+【填入跨科共同討論出來的 3 個細項】
+
+並以「文化只是入口，引導學生放下文化濾鏡、反思自己」為原則，幫我們提煉 2–3 個適合合作的學習目標，以及對應的課堂活動。
+
+請特別注意：
+1. 不要為了跨領域而增加不必要的新教材。
+2. 保留各領域原本應學習的知識與技能。
+3. 說明各領域如何共同支持學生理解同一個概念。
+4. 學習目標應描述學生能展現的具體表現，而不只是教師要進行的活動。
+5. 避免將單一文化現象描述成某個國家或群體所有人的固定特徵。</div>
+
+    <div class="action-row">
+      <button class="btn" onclick="copyPrompt()">複製 AI Prompt</button>
+    </div>
+
+    <h3 class="section-title">專業聆聽與自我提問</h3>
+    <div class="two-column">
+      <div class="quote">「你們為什麼選擇＿＿＿＿這個關鍵概念細項？」</div>
+      <div class="quote">「學生要做到什麼，才能看出他們真的理解了＿＿，而不只是停留在表面比較？」</div>
+    </div>
+  </section>
+
+  <!-- VERTICAL CONNECTION -->
+  <section class="step" id="vertical">
+    <div class="step-heading">
+      <div class="step-number">↕</div>
+      <div>
+        <h2>三、五年級垂直銜接｜看見學生思考的深度</h2>
+        <p>同一個主題可以在不同年級出現，但學生理解問題與處理問題的方式應逐漸成熟。</p>
+      </div>
+    </div>
+
+    <div class="vertical-intro">
+      <strong>垂直銜接不是把三年級的活動做得更難，也不是五年級換一個國家重新介紹。</strong><br>
+      真正值得討論的是：學生從具體觀察，逐步走向理解原因、看見不同觀點、根據資料判斷，最後提出有理由的行動方案。
+    </div>
+
+    <h3 class="section-title">一、先看學生思考的進程</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>思考層次</th>
+          <th>三年級｜從具體經驗建立理解</th>
+          <th>五年級｜從探究資料形成判斷</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>看見現象</td>
+          <td>我發現大家的生活習慣不一樣。</td>
+          <td>我能蒐集不同文化或群體的資料，整理其中的異同。</td>
+        </tr>
+        <tr>
+          <td>理解原因</td>
+          <td>我知道別人可能有不同的生活需求或習慣。</td>
+          <td>我能探究差異與環境、歷史、生活條件或價值觀的關係。</td>
+        </tr>
+        <tr>
+          <td>理解觀點</td>
+          <td>我知道別人和我的想法可能不一樣。</td>
+          <td>我能比較不同角色的立場、需求與可能面臨的困難。</td>
+        </tr>
+        <tr>
+          <td>形成判斷</td>
+          <td>我能選擇一種尊重別人的做法。</td>
+          <td>我能根據資料評估不同做法的優缺點，並說明理由。</td>
+        </tr>
+        <tr>
+          <td>採取行動</td>
+          <td>我能在熟悉的情境中實踐一項友善行為。</td>
+          <td>我能提出兼顧不同需求的方案，並說明如何改善現況。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="section-title">二、用同一個主題，看見不同年級的學習深度</h3>
+    <p class="section-desc">示例主題：不同文化的飲食習慣。主題相同，但學生需要完成的思考任務不同。</p>
+
+    <div class="vertical-box">
+      <span class="grade-label g3">三年級 G3</span>
+      <div class="depth-card">
+        <h3>任務：製作「友善共餐小提醒」</h3>
+        <p>學生從自己的用餐經驗出發，觀察同學可能有不同的飲食習慣，認識簡單的飲食需求，最後整理幾項共餐時可以尊重別人的提醒。</p>
+        <p style="margin-top:10px;"><strong>學生的思考重點：</strong>發現差異 → 知道別人有不同需求 → 學習尊重。</p>
+        <p><strong>可以觀察的表現：</strong>學生能說出一項差異，並提出一種友善的共餐做法。</p>
+      </div>
+
+      <div class="depth-arrow">↓ 思考深化</div>
+
+      <span class="grade-label g5">五年級 G5</span>
+      <div class="depth-card">
+        <h3>任務：提出「友善共餐提案」</h3>
+        <p>學生蒐集不同飲食習慣的資料，探究文化、環境、健康或生活條件如何影響飲食選擇；進一步考量不同用餐者的需求，評估現有安排可能造成的困難，提出具體改善方案。</p>
+        <p style="margin-top:10px;"><strong>學生的思考重點：</strong>蒐集資料 → 探究原因 → 理解不同立場 → 評估方案 → 提出有理由的行動。</p>
+        <p><strong>可以觀察的表現：</strong>學生能運用資料說明問題，考量不同需求，提出可行方案並解釋理由。</p>
+      </div>
+    </div>
+
+    <h3 class="section-title">三、設計真實任務時，先問六個問題</h3>
+    <p class="section-desc">不需要先記住 GRASPS 這個名稱。只要能回答以下問題，就能逐步形成有意義的學生任務。</p>
+
+    <div class="task-steps">
+      <div class="task-step">
+        <b>① 學生要解決什麼問題？</b>
+        <small>任務的目標是什麼？為什麼值得做？</small>
+      </div>
+      <div class="task-step">
+        <b>② 學生要扮演什麼角色？</b>
+        <small>例如：小小研究員、校園觀察員、提案者。</small>
+      </div>
+      <div class="task-step">
+        <b>③ 學生要分享給誰？</b>
+        <small>同學、老師、家長或校園使用者？</small>
+      </div>
+      <div class="task-step">
+        <b>④ 為什麼現在需要完成？</b>
+        <small>這個問題在什麼生活情境中真實存在？</small>
+      </div>
+      <div class="task-step">
+        <b>⑤ 最後要做出什麼成果？</b>
+        <small>提醒卡、提案、展示、說明或行動方案？</small>
+      </div>
+      <div class="task-step">
+        <b>⑥ 怎樣才算真正做好？</b>
+        <small>學生要展現哪些具體的理解與能力？</small>
+      </div>
+    </div>
+
+    <h3 class="section-title">四、評量不只看作品，也要看學生怎麼想</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>觀察面向</th>
+          <th>學生可以展現的學習表現</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>尊重差異</td>
+          <td>願意聽完別人的想法，不用自己的習慣直接判斷別人不正常。</td>
+        </tr>
+        <tr>
+          <td>理解原因</td>
+          <td>能提出差異可能形成的原因，而不只說出不同之處。</td>
+        </tr>
+        <tr>
+          <td>理解觀點</td>
+          <td>能說明不同角色為什麼會有不同需求或選擇。</td>
+        </tr>
+        <tr>
+          <td>根據證據思考</td>
+          <td>能運用蒐集到的資料說明自己的判斷，而不是只說「我覺得」。</td>
+        </tr>
+        <tr>
+          <td>提出行動</td>
+          <td>能提出考量不同需求、具體且可實踐的改善方式。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="tip-box">
+      <strong>垂直銜接的核心問題：</strong><br>
+      三年級的學生，是否開始理解「別人和我不一樣」？<br>
+      五年級的學生，是否已經能進一步探究「為什麼不一樣、不同的人怎麼看，以及我們可以怎麼做」？<br><br>
+      如果五年級只是做更大的海報、介紹更多國家，卻沒有增加探究、判斷與行動的深度，垂直銜接就還沒有真正發生。
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" id="step4">
+    <div class="step-heading">
+      <div class="step-number">04</div>
+      <div>
+        <h2>先試跑再修正｜讓課程在教室裡長出來</h2>
+        <p>不用等完美定稿。有具體雛形，就可以先讓學生試試看。</p>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong style="font-size:17px;">先做出雛形，再從真實教學中修正。</strong><br>
+      已有具體雛形的單元，不必等待全校課程完美定稿。可以先從 2 至 4 節的微課程開始，在課堂中試行、觀察學生反應與學習表現，再依據實際情況滾動修正。
+    </div>
+
+    <h3 class="section-title">課程實踐循環</h3>
+    <div class="task-steps">
+      <div class="task-step">
+        <b>① 設計雛形</b>
+        <small>確認共同概念、學習目標與學生任務。</small>
+      </div>
+      <div class="task-step">
+        <b>② 進入教室</b>
+        <small>先試行 2–4 節課，不必一次做到完整單元。</small>
+      </div>
+      <div class="task-step">
+        <b>③ 觀察學習</b>
+        <small>留意學生的對話、作品、提問與實際表現。</small>
+      </div>
+      <div class="task-step">
+        <b>④ 反思修正</b>
+        <small>根據學習證據，決定保留、調整或重新設計。</small>
+      </div>
+    </div>
+
+    <h3 class="section-title">哪些資料能幫助我們看見學生的學習？</h3>
+    <div class="grid">
+      <div class="card">
+        <h3>學生作品</h3>
+        <p>學習單、海報、簡報、提案、文字紀錄等，觀察學生理解的變化。</p>
+      </div>
+      <div class="card">
+        <h3>課堂對話</h3>
+        <p>學生如何提問、回應、解釋差異，以及是否開始修正原本的想法。</p>
+      </div>
+      <div class="card">
+        <h3>教學觀察</h3>
+        <p>學生在哪些活動中投入、困惑、產生新的觀點或展現不同的思考。</p>
+      </div>
+      <div class="card">
+        <h3>教學紀錄</h3>
+        <p>教師的課堂觀察、教學反思，以及實際執行時遇到的問題。</p>
+      </div>
+    </div>
+
+    <h3 class="section-title">試跑後，回頭問自己三個問題</h3>
+    <ol class="reflection-list">
+      <li>學生是否真的理解原先設定的概念？還是只完成了活動？</li>
+      <li>哪些教學歷程幫助學生從比較異同，走向理解原因、觀點與反思？</li>
+      <li>如果下一次再教，我會保留什麼、調整什麼？為什麼？</li>
+    </ol>
+  </section>
+
+  <!-- DRAFT -->
+  <section class="draft-section" id="draft">
+    <h2>共備草稿｜把今天的想法帶走</h2>
+    <p class="section-desc">不用一次填完。先留下目前有共識的部分，尚未確定的地方可以留白。完成後可匯出 Word，作為後續討論與修正的紀錄。</p>
+
+    <div class="draft-grid">
+      <div class="field">
+        <label for="grade">年級／年段</label>
+        <input id="grade" placeholder="例如：三年級、五年級">
+      </div>
+      <div class="field">
+        <label for="subjects">參與領域／科目</label>
+        <input id="subjects" placeholder="例如：英語、社會、藝術、體育">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="topic">一、我們想從什麼主題或生活情境出發？</label>
+      <textarea id="topic" placeholder="例如：校園打掃與值日生、不同文化的飲食習慣……"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="starting">二、各領域原本要教的教材或學習內容是什麼？</label>
+      <textarea id="starting" class="large" placeholder="請簡單記錄各科原本的教材、單元或學習重點，不需要為了跨領域而另外增加教材。"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="concept">三、我們希望學生深入理解的共同概念是什麼？</label>
+      <textarea id="concept" placeholder="例如：文化差異與生活條件的關係、不同需求如何影響選擇……"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="goal">四、我們希望學生最後能做到什麼？（學習目標）</label>
+      <textarea id="goal" class="large" placeholder="學生能運用……在……情境中，展現……"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="task">五、學生要完成什麼任務？</label>
+      <textarea id="task" placeholder="學生要解決什麼問題？扮演什麼角色？分享給誰？最後完成什麼成果？"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="evidence">六、我們如何看見學生真的學會了？</label>
+      <textarea id="evidence" placeholder="例如：能說明差異原因、比較不同觀點、根據資料提出合理方案……"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="trial">七、預計先試行的內容（2–4 節課即可）</label>
+      <textarea id="trial" placeholder="預計從哪個部分開始？各科如何分工或串連？"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="reflection">八、試跑後的觀察與修正</label>
+      <textarea id="reflection" placeholder="學生的反應與表現如何？哪些地方值得保留？哪些地方需要調整？"></textarea>
+    </div>
+
+    <div class="draft-actions">
+      <button class="btn btn-green" onclick="exportWord()">匯出 Word 檔</button>
+      <button class="btn btn-secondary" onclick="clearDraft()">清空草稿</button>
+    </div>
+    <p id="exportStatus" style="font-size:13px;color:#71808a;margin-top:12px;"></p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Kelly Zhong. All rights reserved.
+</footer>
+
+<script>
+function copyPrompt() {
+  const text = document.getElementById("aiPrompt").innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    alert("AI Prompt 已複製，可以貼到 AI 工具中使用。");
+  }).catch(() => {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    alert("AI Prompt 已複製。");
+  });
+}
+
+const draftFields = [
+  ["grade", "年級／年段"],
+  ["subjects", "參與領域／科目"],
+  ["topic", "一、主題或生活情境"],
+  ["starting", "二、各領域原本的教材或學習內容"],
+  ["concept", "三、共同概念"],
+  ["goal", "四、學習目標"],
+  ["task", "五、學生任務"],
+  ["evidence", "六、學生學習證據"],
+  ["trial", "七、預計試行內容"],
+  ["reflection", "八、試跑後的觀察與修正"]
+];
+
+function clearDraft() {
+  if (!confirm("確定要清空目前填寫的所有內容嗎？")) return;
+  draftFields.forEach(([id]) => {
+    document.getElementById(id).value = "";
+  });
+  document.getElementById("exportStatus").textContent = "草稿已清空。";
+}
+
+async function exportWord() {
+  const status = document.getElementById("exportStatus");
+
+  if (!window.docx) {
+    status.textContent = "目前無法載入 Word 匯出功能，請確認網路連線後重新整理頁面。";
+    return;
+  }
+
+  const { Document, Paragraph, TextRun, HeadingLevel,
+          AlignmentType, Packer } = window.docx;
+
+  const children = [];
+
+  children.push(new Paragraph({
+    text: "文昌國小國際教育工作小組",
+    heading: HeadingLevel.HEADING_1,
+    alignment: AlignmentType.CENTER
+  }));
+
+  children.push(new Paragraph({
+    children: [
+      new TextRun({
+        text: "文化只是入口，而不是學習的終點｜共備草稿",
+        bold: true,
+        size: 30
+      })
+    ],
+    alignment: AlignmentType.CENTER,
+    spacing: { after: 300 }
+  }));
+
+  children.push(new Paragraph({
+    text: "從文化覺察走到課程設計與實作",
+    alignment: AlignmentType.CENTER,
+    spacing: { after: 400 }
+  }));
+
+  draftFields.forEach(([id, label]) => {
+    const value = document.getElementById(id).value.trim() || "（尚未填寫）";
+
+    children.push(new Paragraph({
+      text: label,
+      heading: HeadingLevel.HEADING_2,
+      spacing: { before: 220, after: 100 }
+    }));
+
+    const lines = value.split("\n");
+    lines.forEach(line => {
+      children.push(new Paragraph({
+        children: [new TextRun({ text: line || " " })],
+        spacing: { after: 80 }
+      }));
+    });
+  });
+
+  children.push(new Paragraph({
+    text: "© 2026 Kelly Zhong. All rights reserved.",
+    alignment: AlignmentType.CENTER,
+    spacing: { before: 500 }
+  }));
+
+  const doc = new Document({
+    sections: [{
+      properties: {},
+      children
+    }]
+  });
+
+  try {
+    status.textContent = "正在產生 Word 檔案……";
+    const blob = await Packer.toBlob(doc);
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "文昌國小國際教育共備草稿.docx";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    status.textContent = "Word 檔案已產生，請檢查下載資料夾。";
+  } catch (error) {
+    status.textContent = "匯出失敗，請重新整理頁面後再試一次。";
+    console.error(error);
+  }
+}
+</script>
+
+</body>
+</html>
